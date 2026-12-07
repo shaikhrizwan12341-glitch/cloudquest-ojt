@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudQuest Mobile Hub — OJT Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bd49cdb2401fedc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#070B19',
+        'deep-purple': '#2D1B69',
+        'on-deep-purple': '#E7DEFF',
+        'glowing-cyan': '#00E5FF',
+        'on-glowing-cyan': '#001F24',
+        'cyan-tint': '#00363D',
+        'on-cyan-tint': '#9CF0FF',
+        'purple-tint': '#1E055A',
+        'surface': '#0F1426',
+        'surface-container': '#171B2A',
+        'surface-container-high': '#22273B',
+        'on-surface': '#F6FDFF',
+        'on-surface-variant': '#BAC9CC',
+        'outline': '#526164',
+        'outline-variant': '#253335',
+        'success': '#4EDEA3',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FFB4AB',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'gauge-fill': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'gauge-fill': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'gauge-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-midnight-navy text-on-surface font-body antialiased">
+
+  <!-- Clean Mobile Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-lg border-b border-outline-variant">
+    <div class="px-gutter-md h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-md bg-deep-purple border border-glowing-cyan/40 flex items-center justify-center text-glowing-cyan">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span>
+        </div>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CloudQuest</span>
+      </div>
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-tint text-on-cyan-tint border border-glowing-cyan/30 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4/17</span>
+    </div>
+  </header>
+
+  <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Compact Mobile Hero -->
+    <section aria-labelledby="mobile-hero-title" class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm text-glowing-cyan" data-design-text-token="mono-sm">NSQF Level 6 • SSC/Q8302 • 17 Modules</span>
+        <h1 id="mobile-hero-title" class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">CloudQuest OJT Assessment</h1>
+      </div>
+
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+        <span class="text-label-lg text-on-surface" data-design-text-token="label-lg">Candidate Name</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-glowing-cyan text-title-md pointer-events-none" aria-hidden="true">badge</span>
+          <input type="text" placeholder="Enter Your Name" class="w-full pl-10 pr-3 py-2.5 rounded-md bg-surface/90 border border-outline-variant text-on-surface placeholder-on-surface-variant/70 text-body-md focus:outline-none focus:border-glowing-cyan focus:ring-1 focus:ring-glowing-cyan">
+        </div>
+      </label>
+    </section>
+
+    <!-- Mobile Single-Column Module List -->
+    <section aria-label="Modules" class="flex flex-col gap-3">
+      <article class="rounded-lg bg-surface-container/80 border border-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-deep-purple text-on-deep-purple" data-design-text-token="mono-sm">MOD-01</span>
+          <span class="inline-flex items-center gap-1 text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>Completed
+          </span>
+        </div>
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cloud Architecture &amp; Virtualization</h2>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SSC/N8301 • 10 MCQs</span>
+          <a href="../module-quiz/ModuleQuiz.html?mod=1" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-glowing-cyan text-on-glowing-cyan text-label-lg font-medium">
+            <span data-design-text-token="label-lg">Launch Module</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-surface-container/80 border border-glowing-cyan/50 p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-deep-purple text-on-deep-purple" data-design-text-token="mono-sm">MOD-05</span>
+          <span class="inline-flex items-center gap-1 text-label-sm px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint" data-design-text-token="label-sm">Next Up</span>
+        </div>
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Kubernetes &amp; Container Orchestration</h2>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SSC/N8305 • 10 MCQs</span>
+          <a href="../module-quiz/ModuleQuiz.html?mod=5" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-glowing-cyan text-on-glowing-cyan text-label-lg font-medium shadow-[0_0_14px_rgba(0,229,255,0.3)]">
+            <span data-design-text-token="label-lg">Launch Module</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-surface-container/80 border border-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-deep-purple text-on-deep-purple" data-design-text-token="mono-sm">MOD-06</span>
+          <span class="inline-flex items-center gap-1 text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant" data-design-text-token="label-sm">Pending</span>
+        </div>
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cloud Storage Tiers &amp; Object Lifecycle</h2>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SSC/N8306 • 10 MCQs</span>
+          <a href="../module-quiz/ModuleQuiz.html?mod=6" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-glowing-cyan text-on-glowing-cyan text-label-lg font-medium">
+            <span data-design-text-token="label-lg">Launch Module</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+
+</body></html>
